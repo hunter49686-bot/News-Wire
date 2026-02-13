@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEWS WIRE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            background: #ffffff;
+            color: #000000;
+            line-height: 1.4;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 3px solid #000;
+            margin-bottom: 20px;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            margin-bottom: 5px;
+            font-family: Impact, 'Arial Black', sans-serif;
+        }
+
+        .tagline {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .date-bar {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 20px;
+            padding: 8px 0;
+            border-top: 1px solid #ccc;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .breaking-banner {
+            background: #cc0000;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .main-headline {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .main-headline a {
+            font-size: 36px;
+            font-weight: bold;
+            color: #cc0000;
+            text-decoration: none;
+            line-height: 1.2;
+            display: block;
+        }
+
+        .main-headline a:hover {
+            text-decoration: underline;
+        }
+
+        .main-headline .subhead {
+            font-size: 18px;
+            color: #000;
+            margin-top: 10px;
+            font-weight: normal;
+        }
+
+        .three-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .column {
+            border-right: 1px solid #ddd;
+            padding-right: 20px;
+        }
+
+        .column:last-child {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .section-head {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #cc0000;
+            margin-bottom: 12px;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #cc0000;
+        }
+
+        .story-link {
+            display: block;
+            color: #000;
+            text-decoration: none;
+            margin-bottom: 15px;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .story-link:hover {
+            color: #cc0000;
+            text-decoration: underline;
+        }
+
+        .story-link.major {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .story-link.featured {
+            font-size: 16px;
+            font-weight: bold;
+            color: #cc0000;
+        }
+
+        .story-link.wire {
+            font-size: 13px;
+            color: #333;
+        }
+
+        .story-source {
+            font-size: 10px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .photo-box {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background: #fafafa;
+        }
+
+        .photo-box img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 8px;
+        }
+
+        .photo-caption {
+            font-size: 12px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .two-column-section {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin: 30px 0;
+            padding-top: 20px;
+            border-top: 3px solid #000;
+        }
+
+        .link-cluster {
+            margin-bottom: 25px;
+        }
+
+        .bullet {
+            color: #cc0000;
+            margin-right: 5px;
+        }
+
+        .divider {
+            height: 3px;
+            background: #000;
+            margin: 30px 0;
+        }
+
+        .sidebar {
+            background: #f5f5f5;
+            padding: 15px;
+            border-left: 3px solid #cc0000;
+        }
+
+        .sidebar-headline {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-link {
+            display: block;
+            font-size: 12px;
+            color: #000;
+            text-decoration: none;
+            margin-bottom: 8px;
+            padding-left: 12px;
+            position: relative;
+        }
+
+        .sidebar-link:before {
+            content: '▪';
+            position: absolute;
+            left: 0;
+            color: #cc0000;
+        }
+
+        .sidebar-link:hover {
+            color: #cc0000;
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        .bottom-section {
+            font-size: 13px;
+        }
+
+        .bottom-section-title {
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #cc0000;
+            margin-bottom: 10px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .ad-box {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            font-size: 11px;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .three-column,
+            .two-column-section,
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .column {
+                border-right: none;
+                padding-right: 0;
+                margin-bottom: 20px;
+            }
+
+            .logo {
+                font-size: 32px;
+                letter-spacing: 4px;
+            }
+
+            .main-headline a {
+                font-size: 24px;
+            }
+        }
+
+        .timestamp {
+            font-size: 10px;
+            color: #999;
+            font-style: italic;
+            margin-left: 5px;
+        }
+
+        .emphasis {
+            color: #cc0000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">NEWS WIRE</div>
+            <div class="tagline">Breaking News &amp; Headlines 24/7</div>
+        </header>
+
+        <div class="date-bar">
+            Friday, February 13, 2026 • Last Updated: 3:42 PM EST
+        </div>
+
+        <div class="breaking-banner">
+            ★ BREAKING: Senate Votes on Infrastructure Package • Markets React to Fed Decision ★
+        </div>
+
+        <div class="main-headline">
+            <a href="#">HISTORIC CLIMATE AGREEMENT REACHED AT GLOBAL SUMMIT</a>
+            <div class="subhead">120 Nations Commit to Aggressive Emissions Targets by 2030</div>
+        </div>
+
+        <div class="three-column">
+            <div class="column">
+                <div class="section-head">Top Stories</div>
+                
+                <a href="#" class="story-link major">Senate Passes $2 Trillion Infrastructure Bill After Marathon Session</a>
+                <span class="story-source">Washington Post</span>
+                
+                <a href="#" class="story-link featured">Tech Giants Face New Antitrust Scrutiny</a>
+                <span class="story-source">Wall Street Journal</span>
+                
+                <div class="photo-box">
+                    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=300&h=200&fit=crop" alt="Capitol Building">
+                    <div class="photo-caption">Lawmakers celebrate bipartisan victory</div>
+                </div>
+                
+                <a href="#" class="story-link">Federal Reserve Holds Rates Steady, Signals Caution</a>
+                <a href="#" class="story-link">Unemployment Drops to Lowest Level in Three Years</a>
+                <a href="#" class="story-link">Housing Market Shows Signs of Recovery</a>
+            </div>
+
+            <div class="column">
+                <div class="section-head">Politics</div>
+                
+                <a href="#" class="story-link major">Presidential Candidates Clash in First Debate</a>
+                <span class="story-source">CNN</span>
+                
+                <a href="#" class="story-link">Poll: Tight Race in Key Swing States</a>
+                <a href="#" class="story-link">Supreme Court to Hear Landmark Case</a>
+                <a href="#" class="story-link">Governor Announces Tax Reform Plan</a>
+                
+                <div class="section-head" style="margin-top: 20px;">World News</div>
+                
+                <a href="#" class="story-link featured">Middle East Peace Talks Resume</a>
+                <a href="#" class="story-link">European Markets Rally on Growth Data</a>
+                <a href="#" class="story-link">China Unveils New Trade Initiative</a>
+                <a href="#" class="story-link">UN Addresses Humanitarian Crisis</a>
+            </div>
+
+            <div class="column">
+                <div class="section-head">Technology</div>
+                
+                <a href="#" class="story-link major">AI Startup Raises $500M in Record Deal</a>
+                <span class="story-source">TechCrunch</span>
+                
+                <a href="#" class="story-link featured">Apple Announces Revolutionary New Product</a>
+                <a href="#" class="story-link">Cybersecurity Breach Affects Millions</a>
+                <a href="#" class="story-link">Space X Launches Satellite Constellation</a>
+                
+                <div class="section-head" style="margin-top: 20px;">Business</div>
+                
+                <a href="#" class="story-link">Dow Hits Record High on Strong Earnings</a>
+                <a href="#" class="story-link">Amazon Expands Into New Markets</a>
+                <a href="#" class="story-link">Oil Prices Surge Amid Supply Concerns</a>
+            </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="two-column-section">
+            <div>
+                <div class="section-head">Latest Headlines</div>
+                
+                <div class="link-cluster">
+                    <a href="#" class="story-link"><span class="bullet">•</span> Major Breakthrough in Quantum Computing Research <span class="timestamp">[2:15 PM]</span></a>
+                    <a href="#" class="story-link"><span class="bullet">•</span> <span class="emphasis">JUST IN:</span> Earthquake Strikes Pacific Region <span class="timestamp">[1:58 PM]</span></a>
+                    <a href="#" class="story-link"><span class="bullet">•</span> Celebrity Couple Announces Surprise Engagement <span class="timestamp">[1:42 PM]</span></a>
+                    <a href="#" class="story-link"><span class="bullet">•</span> New Study Links Diet to Longevity <span class="timestamp">[1:30 PM]</span></a>
+                    <a href="#" class="story-link"><span class="bullet">•</span> Tech Conference Draws Record Attendance <span class="timestamp">[1:15 PM]</span></a>
+                    <a href="#" class="story-link"><span class="bullet">•</span> Sports Star Signs Unprecedented Contract <span class="timestamp">[12:58 PM]</span></a>
+                    <a href="#" class="story-link"><span class="bullet">•</span> Archaeological Discovery Rewrites History <span class="timestamp">[12:42 PM]</span></a>
+                    <a href="#" class="story-link"><span class="bullet">•</span> Renewable Energy Surpasses Fossil Fuels <span class="timestamp">[12:20 PM]</span></a>
+                    <a href="#" class="story-link"><span class="bullet">•</span> Film Festival Announces Award Winners <span class="timestamp">[12:05 PM]</span></a>
+                    <a href="#" class="story-link"><span class="bullet">•</span> Medical Breakthrough Offers Hope for Patients <span class="timestamp">[11:48 AM]</span></a>
+                </div>
+
+                <div class="section-head">From Around the Web</div>
+                <a href="#" class="story-link wire">Cities Implement New Traffic Solutions</a>
+                <a href="#" class="story-link wire">Restaurant Chain Expands Nationwide</a>
+                <a href="#" class="story-link wire">Fashion Week Highlights Sustainable Design</a>
+                <a href="#" class="story-link wire">University Launches Innovative Program</a>
+                <a href="#" class="story-link wire">Wildlife Conservation Efforts Show Results</a>
+            </div>
+
+            <div class="sidebar">
+                <div class="sidebar-headline">DEVELOPING...</div>
+                <a href="#" class="sidebar-link">Hurricane Warning Issued for Gulf Coast</a>
+                <a href="#" class="sidebar-link">Corporate Merger Talks Ongoing</a>
+                <a href="#" class="sidebar-link">New COVID Variant Detected</a>
+                <a href="#" class="sidebar-link">Stadium Construction Faces Delays</a>
+                
+                <div class="sidebar-headline" style="margin-top: 20px;">OPINION</div>
+                <a href="#" class="sidebar-link">The Future of Democracy</a>
+                <a href="#" class="sidebar-link">Economic Recovery Strategies</a>
+                <a href="#" class="sidebar-link">Climate Action Now or Never</a>
+                
+                <div class="sidebar-headline" style="margin-top: 20px;">MOST READ</div>
+                <a href="#" class="sidebar-link">What Experts Say About Market Trends</a>
+                <a href="#" class="sidebar-link">Inside the Political Campaign</a>
+                <a href="#" class="sidebar-link">The Science Behind Sleep</a>
+            </div>
+        </div>
+
+        <div class="ad-box">
+            [ Advertisement Space ]
+        </div>
+
+        <div class="bottom-grid">
+            <div class="bottom-section">
+                <div class="bottom-section-title">Sports</div>
+                <a href="#" class="story-link wire">Championship Game Tonight</a>
+                <a href="#" class="story-link wire">Star Player Injury Update</a>
+                <a href="#" class="story-link wire">Draft Predictions Released</a>
+                <a href="#" class="story-link wire">Coach Announces Retirement</a>
+            </div>
+
+            <div class="bottom-section">
+                <div class="bottom-section-title">Entertainment</div>
+                <a href="#" class="story-link wire">Box Office Results In</a>
+                <a href="#" class="story-link wire">TV Series Gets Renewed</a>
+                <a href="#" class="story-link wire">Music Festival Lineup</a>
+                <a href="#" class="story-link wire">Celebrity Interview</a>
+            </div>
+
+            <div class="bottom-section">
+                <div class="bottom-section-title">Science</div>
+                <a href="#" class="story-link wire">Mars Mission Update</a>
+                <a href="#" class="story-link wire">Cancer Research Advance</a>
+                <a href="#" class="story-link wire">Climate Data Released</a>
+                <a href="#" class="story-link wire">Species Discovery</a>
+            </div>
+
+            <div class="bottom-section">
+                <div class="bottom-section-title">Lifestyle</div>
+                <a href="#" class="story-link wire">Travel Destination Guide</a>
+                <a href="#" class="story-link wire">Recipe of the Week</a>
+                <a href="#" class="story-link wire">Home Design Trends</a>
+                <a href="#" class="story-link wire">Fitness Tips</a>
+            </div>
+        </div>
+
+        <div style="text-align: center; padding: 30px 0; border-top: 3px solid #000; margin-top: 30px; font-size: 11px; color: #999;">
+            © 2026 NEWS WIRE • All Rights Reserved
+        </div>
+    </div>
+</body>
+</html>
